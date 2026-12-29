@@ -1,0 +1,326 @@
+[
+    {
+        "id": "RDRS1213",
+        "type": "File Downloaded",
+        "detail": "Sleek Dark Security Settings Dashboard.png",
+        "severity": "Low",
+        "status": "Open",
+        "time": "09:31:25 PM",
+        "file_path": "/Users/confianza.events01/Downloads/Sleek Dark Security Settings Dashboard.png"
+    },
+    {
+        "id": "RDRS6970",
+        "type": "File Modified",
+        "detail": "Sleek Dark Security Settings Dashboard.png",
+        "severity": "Medium",
+        "status": "Open",
+        "time": "09:31:25 PM",
+        "file_path": "/Users/confianza.events01/Downloads/Sleek Dark Security Settings Dashboard.png"
+    },
+    {
+        "id": "RDRS5202",
+        "type": "File Downloaded",
+        "detail": "Sleek Dark Security Settings Dashboard.png",
+        "severity": "Low",
+        "status": "Open",
+        "time": "09:31:25 PM",
+        "file_path": "/Users/confianza.events01/Downloads/Sleek Dark Security Settings Dashboard.png"
+    },
+    {
+        "id": "RDRS3305",
+        "type": "File Modified",
+        "detail": "Sleek Dark Security Settings Dashboard.png",
+        "severity": "Medium",
+        "status": "Open",
+        "time": "09:31:25 PM",
+        "file_path": "/Users/confianza.events01/Downloads/Sleek Dark Security Settings Dashboard.png"
+    },
+    {
+        "id": "RDRS1232",
+        "type": "File Downloaded",
+        "detail": "Sleek Dark Security Settings Dashboard.png",
+        "severity": "Low",
+        "status": "Open",
+        "time": "09:31:25 PM",
+        "file_path": "/Users/confianza.events01/Downloads/Sleek Dark Security Settings Dashboard.png"
+    },
+    {
+        "id": "RDRS3476",
+        "type": "File Modified",
+        "detail": "Sleek Dark Security Settings Dashboard.png",
+        "severity": "Medium",
+        "status": "Open",
+        "time": "09:31:25 PM",
+        "file_path": "/Users/confianza.events01/Downloads/Sleek Dark Security Settings Dashboard.png"
+    },
+    {
+        "id": "RDRS4225",
+        "type": "File Modified",
+        "detail": "Sleek Dark Security Settings Dashboard.png",
+        "severity": "Medium",
+        "status": "Open",
+        "time": "09:31:25 PM",
+        "file_path": "/Users/confianza.events01/Downloads/Sleek Dark Security Settings Dashboard.png"
+    },
+    {
+        "id": "RDRS1207",
+        "type": "File Downloaded",
+        "detail": "Sleek Dark Security Settings Dashboard.png",
+        "severity": "Low",
+        "status": "Open",
+        "time": "09:31:25 PM",
+        "file_path": "/Users/confianza.events01/Downloads/Sleek Dark Security Settings Dashboard.png"
+    },
+    {
+        "id": "RDRS4718",
+        "type": "File Modified",
+        "detail": ".com.google.Chrome.TP70u6",
+        "severity": "Medium",
+        "status": "Open",
+        "time": "09:31:25 PM",
+        "file_path": "/Users/confianza.events01/Downloads/.com.google.Chrome.TP70u6"
+    },
+    {
+        "id": "RDRS4351",
+        "type": "File Downloaded",
+        "detail": ".com.google.Chrome.TP70u6",
+        "severity": "Low",
+        "status": "Open",
+        "time": "09:31:25 PM",
+        "file_path": "/Users/confianza.events01/Downloads/.com.google.Chrome.TP70u6"
+    },
+    {
+        "id": "RDRS1357",
+        "type": "Threat Detected",
+        "detail": "Suspicious process: unknown_bin",
+        "severity": "High",
+        "status": "Open",
+        "time": "08:57:07 PM",
+        "file_path": ""
+    },
+    {
+        "id": "RDRS3423",
+        "type": "File Modified",
+        "detail": "RDRS_Audit_Report.csv",
+        "severity": "Medium",
+        "status": "Open",
+        "time": "08:29:42 PM",
+        "file_path": "/Users/confianza.events01/Downloads/RDRS_Audit_Report.csv"
+    },
+    {
+        "id": "RDRS3241",
+        "type": "File Modified",
+        "detail": "RDRS_Audit_Report.csv",
+        "severity": "Medium",
+        "status": "Open",
+        "time": "08:29:40 PM",
+        "file_path": "/Users/confianza.events01/Downloads/RDRS_Audit_Report.csv"
+    },
+    {
+        "id": "RDRS8783",
+        "type": "File Modified",
+        "detail": "RDRS_Audit_Report.csv",
+        "severity": "Medium",
+        "status": "Open",
+        "time": "08:29:40 PM",
+        "file_path": "/Users/confianza.events01/Downloads/RDRS_Audit_Report.csv"
+    },
+    {
+        "id": "RDRS5609",
+        "type": "File Downloaded",
+        "detail": "RDRS_Audit_Report.csv",
+        "severity": "Low",
+        "status": "Open",
+        "time": "08:29:23 PM",
+        "file_path": "/Users/confianza.events01/Downloads/RDRS_Audit_Report.csv"
+    },
+    {
+        "id": "RDRS8876",
+        "type": "File Modified",
+        "detail": "RDRS_Audit_Report.csv",
+        "severity": "Medium",
+        "status": "Open",
+        "time": "08:29:23 PM",
+        "file_path": "/Users/confianza.events01/Downloads/RDRS_Audit_Report.csv"
+    },
+    {
+        "id": "RDRS8105",
+        "type": "File Modified",
+        "detail": "RDRS_Audit_Report.csv",
+        "severity": "Medium",
+        "status": "Open",
+        "time": "08:29:23 PM",
+        "file_path": "/Users/confianza.events01/Downloads/RDRS_Audit_Report.csv"
+    },
+    {
+        "id": "RDRS4346",
+        "type": "File Downloaded",
+        "detail": "RDRS_Audit_Report.csv",
+        "severity": "Low",
+        "status": "Open",
+        "time": "08:29:23 PM",
+        "file_path": "/Users/confianza.events01/Downloads/RDRS_Audit_Report.csv"
+    },
+    {
+        "id": "RDRS1622",
+        "type": "File Modified",
+        "detail": "RDRS_Audit_Report.csv",
+        "severity": "Medium",
+        "status": "Open",
+        "time": "08:29:23 PM",
+        "file_path": "/Users/confianza.events01/Downloads/RDRS_Audit_Report.csv"
+    },
+    {
+        "id": "RDRS9609",
+        "type": "File Modified",
+        "detail": ".com.google.Chrome.F2esGj",
+        "severity": "Medium",
+        "status": "Open",
+        "time": "08:29:23 PM",
+        "file_path": "/Users/confianza.events01/Downloads/.com.google.Chrome.F2esGj"
+    },
+    {
+        "id": "RDRS6928",
+        "type": "File Downloaded",
+        "detail": ".com.google.Chrome.F2esGj",
+        "severity": "Low",
+        "status": "Open",
+        "time": "08:29:23 PM",
+        "file_path": "/Users/confianza.events01/Downloads/.com.google.Chrome.F2esGj"
+    },
+    {
+        "id": "RDRS1844",
+        "type": "Security Action",
+        "detail": "File secured: .DS_Store",
+        "severity": "High",
+        "status": "Resolved",
+        "time": "01:26:26 PM",
+        "file_path": ""
+    },
+    {
+        "id": "RDRS9755",
+        "type": "File Modified",
+        "detail": ".DS_Store",
+        "severity": "Medium",
+        "status": "Open",
+        "time": "01:25:12 PM",
+        "file_path": "/Users/confianza.events01/Downloads/.DS_Store"
+    },
+    {
+        "id": "RDRS8855",
+        "type": "File Modified",
+        "detail": ".DS_Store",
+        "severity": "Medium",
+        "status": "Open",
+        "time": "01:25:07 PM",
+        "file_path": "/Users/confianza.events01/Downloads/.DS_Store"
+    },
+    {
+        "id": "RDRS5556",
+        "type": "File Modified",
+        "detail": ".DS_Store",
+        "severity": "Medium",
+        "status": "Open",
+        "time": "01:24:57 PM",
+        "file_path": "/Users/confianza.events01/Downloads/.DS_Store"
+    },
+    {
+        "id": "RDRS2690",
+        "type": "Security Action",
+        "detail": "File secured: file-sample_150kB.pdf",
+        "severity": "High",
+        "status": "Resolved",
+        "time": "01:23:47 PM",
+        "file_path": ""
+    },
+    {
+        "id": "RDRS6499",
+        "type": "File Downloaded",
+        "detail": "file-sample_150kB.pdf",
+        "severity": "Low",
+        "status": "Open",
+        "time": "01:23:24 PM",
+        "file_path": "/Users/confianza.events01/Downloads/file-sample_150kB.pdf"
+    },
+    {
+        "id": "RDRS3442",
+        "type": "File Modified",
+        "detail": "file-sample_150kB.pdf",
+        "severity": "Medium",
+        "status": "Open",
+        "time": "01:23:24 PM",
+        "file_path": "/Users/confianza.events01/Downloads/file-sample_150kB.pdf"
+    },
+    {
+        "id": "RDRS2895",
+        "type": "File Modified",
+        "detail": "file-sample_150kB.pdf",
+        "severity": "Medium",
+        "status": "Open",
+        "time": "01:23:24 PM",
+        "file_path": "/Users/confianza.events01/Downloads/file-sample_150kB.pdf"
+    },
+    {
+        "id": "RDRS6952",
+        "type": "File Downloaded",
+        "detail": "file-sample_150kB.pdf",
+        "severity": "Low",
+        "status": "Open",
+        "time": "01:23:24 PM",
+        "file_path": "/Users/confianza.events01/Downloads/file-sample_150kB.pdf"
+    },
+    {
+        "id": "RDRS3589",
+        "type": "File Modified",
+        "detail": "file-sample_150kB.pdf",
+        "severity": "Medium",
+        "status": "Open",
+        "time": "01:23:24 PM",
+        "file_path": "/Users/confianza.events01/Downloads/file-sample_150kB.pdf"
+    },
+    {
+        "id": "RDRS4968",
+        "type": "File Modified",
+        "detail": ".com.google.Chrome.lLlxsH",
+        "severity": "Medium",
+        "status": "Open",
+        "time": "01:23:24 PM",
+        "file_path": "/Users/confianza.events01/Downloads/.com.google.Chrome.lLlxsH"
+    },
+    {
+        "id": "RDRS1570",
+        "type": "File Modified",
+        "detail": ".com.google.Chrome.lLlxsH",
+        "severity": "Medium",
+        "status": "Open",
+        "time": "01:23:20 PM",
+        "file_path": "/Users/confianza.events01/Downloads/.com.google.Chrome.lLlxsH"
+    },
+    {
+        "id": "RDRS7343",
+        "type": "File Downloaded",
+        "detail": ".com.google.Chrome.lLlxsH",
+        "severity": "Low",
+        "status": "Open",
+        "time": "01:23:20 PM",
+        "file_path": "/Users/confianza.events01/Downloads/.com.google.Chrome.lLlxsH"
+    },
+    {
+        "id": "RDRS8522",
+        "type": "Threat Detected",
+        "detail": "Suspicious process: svchost.exe",
+        "severity": "High",
+        "status": "Open",
+        "time": "01:18:10 PM",
+        "file_path": ""
+    },
+    {
+        "id": "RDRS4022",
+        "type": "Threat Detected",
+        "detail": "Suspicious process: unknown_bin",
+        "severity": "High",
+        "status": "Open",
+        "time": "01:17:43 PM",
+        "file_path": ""
+    }
+]

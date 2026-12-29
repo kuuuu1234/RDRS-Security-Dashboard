@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RDRS | Security Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app-container">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🛡</div>
+            <div>
+                <h2>RDRS</h2>
+                <span>SECURITY SYSTEM</span>
+            </div>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+        <nav>
+            <a href="#" class="nav-link active" data-page="dashboard" data-icon="▦" data-title="Dashboard">▦ Dashboard</a>
+            <a href="#" class="nav-link" data-page="monitoring" data-icon="◉" data-title="Monitoring">◉ Monitoring</a>
+            <a href="#" class="nav-link" data-page="detection" data-icon="⌕" data-title="Detection">⌕ Detection</a>
+            <a href="#" class="nav-link" data-page="incidents" data-icon="⚑" data-title="Incidents">⚑ Incidents</a>
+            <a href="#" class="nav-link" data-page="response" data-icon="⚡" data-title="Response">⚡ Response</a>
+        </nav>
+
+        <div class="menu-label">SYSTEM</div>
+        <nav>
+            <a href="#" class="nav-link" data-page="reports" data-icon="▤" data-title="Reports">▤ Reports</a>
+            <a href="#" class="nav-link" data-page="settings" data-icon="⚙" data-title="Settings">⚙ Settings</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span> System Online
+            <small>RDRS v1.0</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1 id="page-title">Security Dashboard</h1>
+                <p>Ransomware Detection and Response System</p>
+            </div>
+            <div class="topbar-right">
+                <span class="online-label"><span class="status-dot"></span> Protected</span>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard-page" class="page active-page">
+            <div class="welcome">
+                <div>
+                    <h2>Welcome to RDRS Security Center</h2>
+                    <p>Monitor your system and automatically scan new downloads.</p>
+                </div>
+                <div class="date-display" id="current-date"></div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-top"><span>Total Files Scanned</span><span>▤</span></div>
+                    <h2 id="files-scanned">0</h2>
+                    <small>Files in target folder</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top"><span>Threats Detected</span><span>⚠</span></div>
+                    <h2 id="threat-count">00</h2>
+                    <small>Detected threat events</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top"><span>Active Incidents</span><span>⚑</span></div>
+                    <h2 id="incident-count">00</h2>
+                    <small>Awaiting investigation</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top"><span>System Health</span><span>♥</span></div>
+                    <h2 class="healthy" id="health-value">98%</h2>
+                    <small>Overall health indicator</small>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="panel chart-panel">
+                    <div class="panel-heading">
+                        <div><h3>Threat Activity</h3><p>Illustrative security event history</p></div>
+                        <span class="tag">DEMO DATA</span>
+                    </div>
+                    <div class="chart-wrapper"><canvas id="threatChart"></canvas></div>
+                </div>
+
+                <div class="panel risk-panel">
+                    <div class="panel-heading">
+                        <div><h3>Security Risk Level</h3><p>Illustrative risk indicator</p></div>
+                    </div>
+                    <div class="risk-circle" id="risk-circle">
+                        <div><strong id="risk-score">0</strong><span>/ 100</span></div>
+                    </div>
+                    <h3 class="risk-low" id="risk-label">LOW RISK</h3>
+                    <p class="muted">Demo score – not a live security assessment</p>
+                </div>
+            </div>
+
+            <div class="panel events-panel">
+                <div class="panel-heading">
+                    <div><h3>Recent Security Events</h3><p>Live events from your system</p></div>
+                    <button class="secondary-btn" id="refresh-btn">↻ Refresh</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr>
+                            <th>EVENT ID</th><th>EVENT</th><th>SEVERITY</th><th>STATUS</th><th>TIME</th>
+                        </tr></thead>
+                        <tbody id="events-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- OTHER PAGES -->
+        <section id="other-page" class="page">
+            <div class="panel placeholder-panel" id="generic-placeholder">
+                <div class="placeholder-icon">🛡</div>
+                <h2 id="other-title">Module</h2>
+                <p>This module is under development.</p>
+            </div>
+
+            <!-- Detection -->
+            <div class="panel placeholder-panel" id="detection-page" style="display: none;">
+                <h2 style="font-size: 24px; margin-bottom: 10px;">System Threat Scanner</h2>
+                <p style="margin-bottom: 30px;">Run a real-time scan of your target folder and running processes.</p>
+                <button class="secondary-btn" id="start-scan-btn" style="font-size: 16px; padding: 12px 24px;">Start Deep Scan</button>
+                <div id="scan-progress-container" style="display: none; width: 60%; margin: 30px auto;">
+                    <div style="width: 100%; background: #26344d; height: 10px; border-radius: 5px; overflow: hidden;">
+                        <div id="scan-progress-bar" style="width: 0%; height: 100%; background: #3987ff; transition: width 0.2s;"></div>
+                    </div>
+                    <p id="scan-status" style="margin-top: 15px; font-size: 14px; color: #8998ae;">Initializing...</p>
+                </div>
+                <div id="scan-result" style="margin-top: 20px; font-size: 16px; font-weight: bold; color: #ff647c;"></div>
+            </div>
+
+            <!-- Incidents -->
+            <div class="panel" id="incidents-page" style="display: none; padding: 30px;">
+                <h2 style="font-size: 20px; margin-bottom: 20px;">📁 Full Incident History</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>ID</th><th>TYPE</th><th>DETAILS</th><th>SEVERITY</th><th>TIME</th><th>STATUS</th></tr>
+                        </thead>
+                        <tbody id="full-incidents-table"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Response -->
+            <div class="panel" id="response-page" style="display: none; padding: 30px;">
+                <h2 style="font-size: 20px; margin-bottom: 20px;">⚡ Secured Files</h2>
+                <p style="color: #8998ae; margin-bottom: 20px;">Files you click "Secure File" on will be moved here and isolated from your system.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>FILE NAME</th><th>SIZE</th><th>ACTION</th></tr>
+                        </thead>
+                        <tbody id="secured-table"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Reports -->
+            <div class="panel" id="reports-page" style="display: none; padding: 30px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <div>
+                        <h2 style="font-size: 20px;">System Audit Report</h2>
+                        <p style="color: #8998ae; font-size: 12px; margin-top: 5px;">Official record of detected threats and actions taken.</p>
+                    </div>
+                    <button class="secondary-btn" id="generate-report-btn" style="font-size: 14px; padding: 10px 20px;">Generate Report</button>
+                </div>
+
+                <div id="report-container" style="display: none; border: 1px solid #26344d; border-radius: 12px; overflow: hidden;">
+                    <div style="background: #1b3458; padding: 20px; border-bottom: 1px solid #26344d; display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div style="font-size: 30px;">🛡</div>
+                            <div>
+                                <h3 style="font-size: 18px; color: white;">RDRS Security Audit</h3>
+                                <p style="font-size: 12px; color: #73aaff;">System ID: RDRS-SYS-01</p>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <p style="font-size: 12px; color: #8998ae;">Generated On</p>
+                            <p style="font-size: 14px; font-weight: bold; color: white;" id="report-date">--</p>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; padding: 20px; background: #151f33;">
+                        <div style="background: #0b1120; padding: 15px; border-radius: 8px; border: 1px solid #26344d;">
+                            <p style="font-size: 12px; color: #8998ae;">Total Events Logged</p>
+                            <h3 style="font-size: 24px; color: white;" id="report-total">0</h3>
+                        </div>
+                        <div style="background: #0b1120; padding: 15px; border-radius: 8px; border: 1px solid #26344d;">
+                            <p style="font-size: 12px; color: #8998ae;">High-Level Threats</p>
+                            <h3 style="font-size: 24px; color: #ff647c;" id="report-threats">0</h3>
+                        </div>
+                        <div style="background: #0b1120; padding: 15px; border-radius: 8px; border: 1px solid #26344d;">
+                            <p style="font-size: 12px; color: #8998ae;">Files Secured</p>
+                            <h3 style="font-size: 24px; color: #25c58a;" id="report-secured">0</h3>
+                        </div>
+                    </div>
+
+                    <div style="padding: 20px; background: #151f33;">
+                        <h4 style="font-size: 14px; color: white; margin-bottom: 15px; border-bottom: 1px solid #26344d; padding-bottom: 10px;">Detailed Event Log</h4>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid #26344d;">
+                                    <th style="color: #8998ae; font-size: 11px; padding: 10px; text-align: left;">TIME</th>
+                                    <th style="color: #8998ae; font-size: 11px; padding: 10px; text-align: left;">EVENT DETAILS</th>
+                                    <th style="color: #8998ae; font-size: 11px; padding: 10px; text-align: left;">SEVERITY</th>
+                                    <th style="color: #8998ae; font-size: 11px; padding: 10px; text-align: left;">STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="report-table-body"></tbody>
+                        </table>
+                    </div>
+
+                    <div style="background: #0b1120; padding: 15px 20px; border-top: 1px solid #26344d; display: flex; justify-content: space-between; align-items: center;">
+                        <p style="font-size: 11px; color: #8998ae;">This is a system-generated audit report.</p>
+                        <button class="secondary-btn" id="download-report-btn" style="font-size: 12px; padding: 8px 16px; background: #1e4b88; border-color: #3987ff;">⬇ Download CSV</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page (Fixed Layout with proper inline styling to bypass flex issues) -->
+            <div class="panel" id="settings-page" style="display: none; background: #0b1120; border-radius: 12px; border: 1px solid #1c273c; width: 100%; max-width: 1000px; margin-left: 0; padding: 40px;">
+                
+                <!-- Page Header (Title and Subtitle on top) -->
+                <div style="width: 100%; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #1c273c;">
+                    <h2 style="font-size: 28px; font-weight: 700; color: white; margin-bottom: 6px;">Settings</h2>
+                    <p style="color: #8998ae; font-size: 14px;">Manage your preferences</p>
+                </div>
+
+                <!-- MENU VIEW -->
+                <div id="settings-menu-view" style="display: flex; flex-direction: column; width: 100%; gap: 12px;">
+                    
+                    <!-- General -->
+                    <button class="settings-list-item active" data-settings-view="general" style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; width: 100%; background: transparent; border: 1px solid #26344d; border-radius: 12px; padding: 16px 20px; text-align: left; cursor: pointer;">
+                        <div style="display: flex; align-items: center; gap: 18px;">
+                            <div style="width: 44px; height: 44px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 20px; background: rgba(57, 135, 255, 0.15); color: #3987ff;">⚙</div>
+                            <div style="display: flex; flex-direction: column; gap: 3px;">
+                                <span style="font-size: 16px; font-weight: 500; color: white;">General</span>
+                                <span style="font-size: 12px; color: #8998ae;">Manage your system preferences</span>
+                            </div>
+                        </div>
+                        <span style="font-size: 22px; color: #4b5e7a; font-weight: 300;">›</span>
+                    </button>
+
+                    <!-- Notifications -->
+                    <button class="settings-list-item" data-settings-view="notifications" style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; width: 100%; background: transparent; border: 1px solid #26344d; border-radius: 12px; padding: 16px 20px; text-align: left; cursor: pointer;">
+                        <div style="display: flex; align-items: center; gap: 18px;">
+                            <div style="width: 44px; height: 44px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 20px; background: rgba(255, 153, 51, 0.15); color: #ff9933;">🔔</div>
+                            <div style="display: flex; flex-direction: column; gap: 3px;">
+                                <span style="font-size: 16px; font-weight: 500; color: white;">Notifications</span>
+                                <span style="font-size: 12px; color: #8998ae;">Configure alerts and notifications</span>
+                            </div>
+                        </div>
+                        <span style="font-size: 22px; color: #4b5e7a; font-weight: 300;">›</span>
+                    </button>
+
+                    <!-- Security Policies -->
+                    <button class="settings-list-item" data-settings-view="policies" style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; width: 100%; background: transparent; border: 1px solid #26344d; border-radius: 12px; padding: 16px 20px; text-align: left; cursor: pointer;">
+                        <div style="display: flex; align-items: center; gap: 18px;">
+                            <div style="width: 44px; height: 44px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 20px; background: rgba(57, 135, 255, 0.15); color: #3987ff;">🛡</div>
+                            <div style="display: flex; flex-direction: column; gap: 3px;">
+                                <span style="font-size: 16px; font-weight: 500; color: white;">Security Policies</span>
+                                <span style="font-size: 12px; color: #8998ae;">Set security policies and protection rules</span>
+                            </div>
+                        </div>
+                        <span style="font-size: 22px; color: #4b5e7a; font-weight: 300;">›</span>
+                    </button>
+
+                    <!-- Account -->
+                    <button class="settings-list-item" data-settings-view="account" style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; width: 100%; background: transparent; border: 1px solid #26344d; border-radius: 12px; padding: 16px 20px; text-align: left; cursor: pointer;">
+                        <div style="display: flex; align-items: center; gap: 18px;">
+                            <div style="width: 44px; height: 44px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 20px; background: rgba(160, 100, 255, 0.15); color: #a064ff;">👤</div>
+                            <div style="display: flex; flex-direction: column; gap: 3px;">
+                                <span style="font-size: 16px; font-weight: 500; color: white;">Account</span>
+                                <span style="font-size: 12px; color: #8998ae;">Manage your account settings</span>
+                            </div>
+                        </div>
+                        <span style="font-size: 22px; color: #4b5e7a; font-weight: 300;">›</span>
+                    </button>
+                    
+                </div>
+
+                <!-- DETAIL VIEW -->
+                <div id="settings-detail-view" style="display: none; flex-direction: column; width: 100%;">
+                    <div style="padding-bottom: 20px; border-bottom: 1px solid #1c273c; display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                        <button id="settings-back-btn" style="background: transparent; border: none; color: white; font-size: 24px; cursor: pointer;">←</button>
+                        <h3 id="settings-view-title" style="font-size: 20px; flex: 1; color: white; font-weight: 600;">General Settings</h3>
+                        <button class="primary-btn" id="save-settings-btn" style="padding: 8px 16px; font-size: 13px;">Save</button>
+                    </div>
+
+                    <div style="flex: 1;">
+                        <!-- VIEW: GENERAL -->
+                        <div class="settings-view" id="view-general" style="display: block;">
+                            <div class="settings-card">
+                                <div class="settings-card-header">
+                                    <h4>Application Preferences</h4>
+                                    <p>Customize how the RDRS dashboard looks and behaves.</p>
+                                </div>
+                                <div class="settings-list-row">
+                                    <div class="row-left">
+                                        <div class="row-icon folder-icon">🌐</div>
+                                        <div class="row-text">
+                                            <span class="row-title">System Language</span>
+                                            <span class="row-subtitle">Select the display language</span>
+                                        </div>
+                                    </div>
+                                    <select id="setting-language" class="modern-input" style="width: 140px;">
+                                        <option value="en">English</option>
+                                        <option value="es">Español</option>
+                                        <option value="fr">Français</option>
+                                        <option value="de">Deutsch</option>
+                                        <option value="hi">हिन्दी</option>
+                                    </select>
+                                </div>
+                                <div class="settings-list-row no-border">
+                                    <div class="row-left">
+                                        <div class="row-icon time-icon">🎨</div>
+                                        <div class="row-text">
+                                            <span class="row-title">Dashboard Theme</span>
+                                            <span class="row-subtitle">Choose between dark or light mode</span>
+                                        </div>
+                                    </div>
+                                    <select id="setting-theme" class="modern-input" style="width: 140px;">
+                                        <option value="dark">Dark Mode</option>
+                                        <option value="light">Light Mode</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="settings-card">
+                                <div class="settings-card-header">
+                                    <h4>Scanning Behavior</h4>
+                                    <p>Control how the system runs background tasks.</p>
+                                </div>
+                                <div class="settings-list-row no-border">
+                                    <div class="row-left">
+                                        <div class="row-icon scan-icon">⚡</div>
+                                        <div class="row-text">
+                                            <span class="row-title">Background Scan Frequency</span>
+                                            <span class="row-subtitle">How often should it scan your system?</span>
+                                        </div>
+                                    </div>
+                                    <select id="setting-frequency" class="modern-input" style="width: 140px;">
+                                        <option value="hourly">Every Hour</option>
+                                        <option value="daily" selected>Daily</option>
+                                        <option value="weekly">Weekly</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- VIEW: NOTIFICATIONS -->
+                        <div class="settings-view" id="view-notifications" style="display: none;">
+                            <div class="settings-card">
+                                <div class="toggle-row">
+                                    <div><h4>Email Alerts</h4><p>Receive an email when a high-level threat is detected.</p></div>
+                                    <label class="toggle-switch"><input type="checkbox" id="toggle-email"><span class="slider"></span></label>
+                                </div>
+                                <div class="toggle-row" style="border-bottom: none;">
+                                    <div><h4>Weekly Report</h4><p>Get a summary of threats every Monday morning.</p></div>
+                                    <label class="toggle-switch"><input type="checkbox" id="toggle-weekly" checked><span class="slider"></span></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- VIEW: POLICIES -->
+                        <div class="settings-view" id="view-policies" style="display: none;">
+                            <div class="settings-card">
+                                <div class="toggle-row">
+                                    <div><h4>Real-Time Protection</h4><p>Monitor Downloads folder instantly.</p></div>
+                                    <label class="toggle-switch"><input type="checkbox" id="toggle-rtp" checked><span class="slider"></span></label>
+                                </div>
+                                <div class="toggle-row" style="border-bottom: none;">
+                                    <div><h4>Auto-Secure High Threats</h4><p>Automatically move suspicious files to isolation.</p></div>
+                                    <label class="toggle-switch"><input type="checkbox" id="toggle-autoq" checked><span class="slider"></span></label>
+                                </div>
+                            </div>
+                            <div class="settings-card">
+                                <div class="settings-card-header">
+                                    <h4>Excluded Files / Processes</h4>
+                                </div>
+                                <div style="padding: 20px;">
+                                    <textarea id="setting-excluded" class="modern-input" rows="3" placeholder="e.g., chrome.exe, setup_tool.exe"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- VIEW: ACCOUNT -->
+                        <div class="settings-view" id="view-account" style="display: none;">
+                            <div style="background: #0b1120; padding: 20px; border-radius: 8px; border: 1px solid #26344d; text-align: center; padding: 50px 20px;">
+                                <div style="font-size: 40px; margin-bottom: 15px;">👤</div>
+                                <h4 style="font-size: 16px; margin-bottom: 5px;">Administrator</h4>
+                                <p style="font-size: 13px; color: #8998ae; margin-bottom: 20px;">admin@rdrs-system.local</p>
+                                <button class="secondary-btn" style="background: #482431; border-color: #ff647c;">Sign Out</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            RDRS © 2026 | Ransomware Detection and Response System
+            <span>Educational Project – Demo Mode</span>
+        </footer>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
